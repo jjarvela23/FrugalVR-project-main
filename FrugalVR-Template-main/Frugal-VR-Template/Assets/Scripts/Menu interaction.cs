@@ -3,9 +3,9 @@ using UnityEngine;
 public class Menuinteraction : Interactive
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    [SerializeField] Light light1;
-    [SerializeField] Light light2;
+
     [SerializeField] GameObject background;
+    [SerializeField] GameObject controller;
     void Start()
     {
         
@@ -19,9 +19,8 @@ public class Menuinteraction : Interactive
 
     public new void Interact()
     {
-        light1.enabled = true;
-        light2.enabled = true;
-        background.GetComponent<BackgroundMove>().Open();
+        controller.GetComponent<SceneController>().NextPart("intro");
         gameObject.SetActive(false);
+        
     }
 }
