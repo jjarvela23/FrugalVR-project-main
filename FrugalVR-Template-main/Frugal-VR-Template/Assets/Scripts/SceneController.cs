@@ -6,7 +6,8 @@ using UnityEngine.UIElements;
 public class SceneController : MonoBehaviour
 {
 
-    [SerializeField] GameObject menu;
+    [SerializeField] GameObject startMenu;
+    [SerializeField] GameObject wolfAttackMenu;
     [SerializeField] GameObject wolfspawner;
     [SerializeField] GameObject knight;
     [SerializeField] GameObject forestBackground;
@@ -25,7 +26,7 @@ public class SceneController : MonoBehaviour
     // start the game
     public void Begin()
     {
-        menu.SetActive(false);
+        startMenu.SetActive(false);
     }
 
     public void NextPart(string part)
@@ -37,6 +38,7 @@ public class SceneController : MonoBehaviour
                 light1.enabled = true;
                 light2.enabled = true;
                 knight.GetComponent<Animator>().SetTrigger("Spawn");
+                wolfAttackMenu.SetActive(true);
                 break;
             // spawn trees, show a tutorial menu, after player presses ok spawn wolves for 25 seconds.
             case "forest":
@@ -44,6 +46,9 @@ public class SceneController : MonoBehaviour
                 forestBackground.GetComponent<BackgroundMove>().Open();
                 StartCoroutine(DoForestScene());
                 break;
+            case "intermediate1":
+                break;
+            
             case "cave":
                 Debug.Log("cave part");
                 caveBackground.GetComponent<BackgroundMove>().Open();
@@ -65,7 +70,7 @@ public class SceneController : MonoBehaviour
     {
         Debug.Log("forest started");
 
-        float duration = 30f;
+        float duration = 35f;
         float timer = 0f;
 
         wolfspawner.SetActive(true);
@@ -91,7 +96,8 @@ public class SceneController : MonoBehaviour
     }
 
     IEnumerator DoCaveScene()
-    {
+    {   
+        //spawn dialogue box
         yield return null;
     }
 }

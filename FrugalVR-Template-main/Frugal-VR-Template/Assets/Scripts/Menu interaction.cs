@@ -6,20 +6,11 @@ public class Menuinteraction : Interactive
 
     [SerializeField] GameObject background;
     [SerializeField] GameObject controller;
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public string nextPart;
 
     public new void Interact()
     {
-        controller.GetComponent<SceneController>().NextPart("intro");
+        controller.GetComponent<SceneController>().NextPart(nextPart);
         gameObject.SetActive(false);
         
     }

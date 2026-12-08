@@ -8,6 +8,8 @@ public class WolfSpawner : MonoBehaviour
 {
     public GameObject wolf;
     public List<Transform> spawnPoints = new List<Transform>();
+    private int spawnCount = 0;
+    private int maxCount = 7;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -23,11 +25,17 @@ public class WolfSpawner : MonoBehaviour
         {
             Debug.Log("rightwolf");
             Instantiate(wolf, spawnPoints[0].position, spawnPoints[0].rotation);
+            spawnCount++;
         }
         else if (num == 2)
         {
             Debug.Log("leftwolf");
             Instantiate(wolf, spawnPoints[1].position, spawnPoints[1].rotation);
+            spawnCount++;
+        }
+        if (spawnCount >= maxCount)
+        {
+            CancelInvoke("SpawnWolf");
         }
         
     }
