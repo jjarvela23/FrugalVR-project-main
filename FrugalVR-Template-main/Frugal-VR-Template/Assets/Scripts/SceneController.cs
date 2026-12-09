@@ -8,6 +8,7 @@ public class SceneController : MonoBehaviour
 
     [SerializeField] GameObject startMenu;
     [SerializeField] GameObject wolfAttackMenu;
+    [SerializeField] GameObject gameOverMenu;
     [SerializeField] GameObject wolfspawner;
     [SerializeField] GameObject knight;
     [SerializeField] GameObject forestBackground;
@@ -59,6 +60,10 @@ public class SceneController : MonoBehaviour
                 break;
             case "ending":
                 Debug.Log("ending part");
+                break;
+            case "gameover":
+                Debug.Log("game over");
+                gameOverMenu.SetActive(true);
                 break;
             default:
                 Debug.Log("Invalid case");

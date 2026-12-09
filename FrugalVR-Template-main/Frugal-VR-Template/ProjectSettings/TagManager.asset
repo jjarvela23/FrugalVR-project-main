@@ -10,6 +10,7 @@ TagManager:
   - MainMenu
   - SceneController
   - Wolf
+  - Knight
   layers:
   - Default
   - TransparentFX
