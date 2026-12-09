@@ -4142,7 +4142,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1209083231262914801, guid: df563aaf1982c414a996b69a721ec0ba, type: 3}
       propertyPath: nextPart
-      value: cave
+      value: cave2
       objectReference: {fileID: 0}
     - target: {fileID: 1209083231262914801, guid: df563aaf1982c414a996b69a721ec0ba, type: 3}
       propertyPath: background
@@ -13488,7 +13488,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7641927014888741950, guid: df563aaf1982c414a996b69a721ec0ba, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 11.689
+      value: 10.343
       objectReference: {fileID: 0}
     - target: {fileID: 7641927014888741950, guid: df563aaf1982c414a996b69a721ec0ba, type: 3}
       propertyPath: m_LocalRotation.w

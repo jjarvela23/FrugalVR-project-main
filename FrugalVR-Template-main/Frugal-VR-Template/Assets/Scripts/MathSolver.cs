@@ -11,8 +11,8 @@ public class MathSolver : MonoBehaviour
     {
         if (guess == answer)
         {
-            gameObject.SetActive(false);
             nextProblem.SetActive(true);
+            gameObject.SetActive(false);
         }
         else
         {
