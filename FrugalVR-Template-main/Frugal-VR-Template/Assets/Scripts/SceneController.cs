@@ -12,6 +12,7 @@ public class SceneController : MonoBehaviour
     [SerializeField] GameObject travelMenu;
     [SerializeField] GameObject interludeMenu;
     [SerializeField] GameObject caveMenu;
+    [SerializeField] GameObject mathMenu;
     [SerializeField] GameObject endingMenu;
     [SerializeField] GameObject wolfspawner;
     [SerializeField] GameObject knight;
@@ -42,7 +43,6 @@ public class SceneController : MonoBehaviour
                 Debug.Log("intro part");
                 light1.enabled = true;
                 light2.enabled = true;
-              
                 knight.GetComponent<Animator>().SetTrigger("Spawn");
                 wolfAttackMenu.SetActive(true);
                 break;
@@ -65,8 +65,13 @@ public class SceneController : MonoBehaviour
                 witch.GetComponent<Animator>().SetTrigger("Spawn");
                 caveMenu.SetActive(true);
                 break;
+            case "cave2":
+                mathMenu.SetActive(true);
+                break;
             case "ending":
                 Debug.Log("ending part");
+                light1.enabled = false;
+                light2.enabled = false;
                 caveBackground.GetComponent<BackgroundMove>().Close();
                 break;
             case "gameover":
@@ -120,7 +125,7 @@ public class SceneController : MonoBehaviour
         while (timer < duration)
         {
             timer += Time.deltaTime;
-            if (timer >= 1f)
+            if (timer == 1f)
             {
                 caveBackground.GetComponent<BackgroundMove>().Open();
             }
