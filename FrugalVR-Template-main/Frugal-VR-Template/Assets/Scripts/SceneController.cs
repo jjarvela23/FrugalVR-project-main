@@ -9,14 +9,15 @@ public class SceneController : MonoBehaviour
     [SerializeField] GameObject startMenu;
     [SerializeField] GameObject wolfAttackMenu;
     [SerializeField] GameObject gameOverMenu;
+    [SerializeField] GameObject travelMenu;
+    [SerializeField] GameObject caveMenu;
     [SerializeField] GameObject wolfspawner;
     [SerializeField] GameObject knight;
+    [SerializeField] GameObject knightA;
     [SerializeField] GameObject forestBackground;
     [SerializeField] GameObject caveBackground;
     [SerializeField] Light light1;
     [SerializeField] Light light2;
-
-    private bool taskRunning = false;
 
     private GameObject[] wolves;
     void Start()
@@ -38,6 +39,7 @@ public class SceneController : MonoBehaviour
                 Debug.Log("intro part");
                 light1.enabled = true;
                 light2.enabled = true;
+              
                 knight.GetComponent<Animator>().SetTrigger("Spawn");
                 wolfAttackMenu.SetActive(true);
                 break;
@@ -47,12 +49,14 @@ public class SceneController : MonoBehaviour
                 forestBackground.GetComponent<BackgroundMove>().Open();
                 StartCoroutine(DoForestScene());
                 break;
-            case "intermediate1":
+            case "travel":
+                Debug.Log("travel part");
+                caveBackground.GetComponent<BackgroundMove>().Open();
+                StartCoroutine(DoTravelScene());
                 break;
             
             case "cave":
                 Debug.Log("cave part");
-                caveBackground.GetComponent<BackgroundMove>().Open();
                 StartCoroutine(DoCaveScene());
                 break;
             case "castle":
@@ -98,6 +102,29 @@ public class SceneController : MonoBehaviour
         }
         // congratulate, spawn menu
         forestBackground.GetComponent<BackgroundMove>().Close();
+        travelMenu.SetActive(true);
+    }
+
+    IEnumerator DoTravelScene()
+    {
+        float duration = 6f;
+        float timer = 0f;
+
+        knightA.transform.position += new Vector3(0, 4, 0);
+        knight.GetComponent<Animator>().SetTrigger("Travel");
+
+        while (timer < duration)
+        {
+            timer += Time.deltaTime;
+            if (timer >= 1f)
+            {
+                caveBackground.GetComponent<BackgroundMove>().Open();
+            }
+            yield return null;
+        }
+
+        caveMenu.SetActive(true);
+        
     }
 
     IEnumerator DoCaveScene()
