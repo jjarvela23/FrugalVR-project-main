@@ -12,6 +12,7 @@ public class SceneController : MonoBehaviour
     [SerializeField] GameObject travelMenu;
     [SerializeField] GameObject interludeMenu;
     [SerializeField] GameObject caveMenu;
+    [SerializeField] GameObject endingMenu;
     [SerializeField] GameObject wolfspawner;
     [SerializeField] GameObject knight;
     [SerializeField] GameObject knightA;
@@ -57,14 +58,16 @@ public class SceneController : MonoBehaviour
                 StartCoroutine(DoTravelScene());
                 break;
             case "interlude":
-                caveMenu.SetActive(true);
+                interludeMenu.SetActive(true);
                 break;
             case "cave":
                 Debug.Log("cave part");
-                StartCoroutine(DoCaveScene());
+                witch.GetComponent<Animator>().SetTrigger("Spawn");
+                caveMenu.SetActive(true);
                 break;
             case "ending":
                 Debug.Log("ending part");
+                caveBackground.GetComponent<BackgroundMove>().Close();
                 break;
             case "gameover":
                 Debug.Log("game over");
@@ -126,11 +129,5 @@ public class SceneController : MonoBehaviour
 
         interludeMenu.SetActive(true);
         
-    }
-
-    IEnumerator DoCaveScene()
-    {   
-        //spawn dialogue box
-        yield return null;
     }
 }
