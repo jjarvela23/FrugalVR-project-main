@@ -10,10 +10,12 @@ public class SceneController : MonoBehaviour
     [SerializeField] GameObject wolfAttackMenu;
     [SerializeField] GameObject gameOverMenu;
     [SerializeField] GameObject travelMenu;
+    [SerializeField] GameObject interludeMenu;
     [SerializeField] GameObject caveMenu;
     [SerializeField] GameObject wolfspawner;
     [SerializeField] GameObject knight;
     [SerializeField] GameObject knightA;
+    [SerializeField] GameObject witch;
     [SerializeField] GameObject forestBackground;
     [SerializeField] GameObject caveBackground;
     [SerializeField] Light light1;
@@ -54,13 +56,12 @@ public class SceneController : MonoBehaviour
                 caveBackground.GetComponent<BackgroundMove>().Open();
                 StartCoroutine(DoTravelScene());
                 break;
-            
+            case "interlude":
+                caveMenu.SetActive(true);
+                break;
             case "cave":
                 Debug.Log("cave part");
                 StartCoroutine(DoCaveScene());
-                break;
-            case "castle":
-                Debug.Log("castle part");
                 break;
             case "ending":
                 Debug.Log("ending part");
@@ -123,7 +124,7 @@ public class SceneController : MonoBehaviour
             yield return null;
         }
 
-        caveMenu.SetActive(true);
+        interludeMenu.SetActive(true);
         
     }
 
